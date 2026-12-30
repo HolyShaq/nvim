@@ -1,3 +1,11 @@
+-- Preserve Enter for quickfix
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'qf',
+  callback = function(args)
+    vim.keymap.set('n', '<CR>', '<CR>', { buffer = args.buf, desc = 'Jump to quickfix item' })
+  end,
+})
+
 return {
   'folke/flash.nvim',
   event = 'VeryLazy',
