@@ -32,6 +32,7 @@ vim.opt.wildmenu = true -- Enable wildmenu
 vim.opt.wildmode = 'longest:full,full' -- Wildmenu options
 vim.opt.fillchars:append { eob = ' ' } -- Remove ugly icky ~ on end of buffer
 vim.g.have_nerd_font = true -- Nerd Font
+vim.o.cmdheight = 0
 
 -- Disable comment extending after newline input
 vim.cmd 'autocmd BufEnter * set formatoptions-=cro'
