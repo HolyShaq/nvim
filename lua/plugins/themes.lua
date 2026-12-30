@@ -1,12 +1,19 @@
 return {
-  'catppuccin/nvim',
-  'rose-pine/neovim',
-  'rebelot/kanagawa.nvim',
-  'folke/tokyonight.nvim',
-  'sainnhe/everforest',
-  'sainnhe/sonokai',
-  'cpwrs/americano.nvim',
-  'EdenEast/nightfox.nvim',
-  'bluz71/vim-moonfly-colors',
-  'bluz71/vim-nightfly-colors',
+  {
+    'catppuccin/nvim',
+    name = 'catppuccin',
+    priority = 1000,
+    config = function()
+      vim.cmd.colorscheme 'catppuccin-nvim'
+    end,
+  },
+  -- 'rose-pine/neovim',
+  -- 'rebelot/kanagawa.nvim',
+  -- 'folke/tokyonight.nvim',
+  -- 'sainnhe/everforest',
+  -- 'sainnhe/sonokai',
+  -- 'cpwrs/americano.nvim',
+  -- 'EdenEast/nightfox.nvim',
+  -- 'bluz71/vim-moonfly-colors',
+  -- 'bluz71/vim-nightfly-colors',
 }
