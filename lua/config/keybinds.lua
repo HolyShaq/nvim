@@ -74,8 +74,8 @@ map('v', '<leader>yx', function()
   local filetype = vim.bo.filetype or ''
 
   -- Get the 1-based line numbers of the visual selection
-  local _start = vim.fn.getpos(".")
-  local _end = vim.fn.getpos("v")
+  local _start = vim.fn.getpos '.'
+  local _end = vim.fn.getpos 'v'
 
   local lines = vim.fn.getregion(_start, _end)
 
