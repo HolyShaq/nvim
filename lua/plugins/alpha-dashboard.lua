@@ -107,25 +107,24 @@ return {
       local alpha = require 'alpha'
       local dashboard = require 'alpha.themes.dashboard'
 
-      -- Function to center quotes
+      -- Center each line of a quote relative to its longest line
       local function center_quote(quote)
+        local width = vim.fn.strdisplaywidth
+
         local max_width = 0
         for _, str in ipairs(quote) do
-          max_width = math.max(max_width, #str)
+          max_width = math.max(max_width, width(str))
         end
 
-        local centered_strings = {}
+        -- Two blank lines to separate the quote from the menu
+        local centered = { '', '' }
         for _, str in ipairs(quote) do
-          local leading_spaces = math.floor((max_width - #str) / 2)
-          local trailing_spaces = max_width - leading_spaces - #str
-          local centered_str = string.rep(' ', leading_spaces) .. str .. string.rep(' ', trailing_spaces)
-          table.insert(centered_strings, centered_str)
+          local padding = max_width - width(str)
+          local left = math.floor(padding / 2)
+          table.insert(centered, string.rep(' ', left) .. str .. string.rep(' ', padding - left))
         end
 
-        -- Insert blank strings at start of table yea ik its scuffed
-        table.insert(centered_strings, 1, '')
-        table.insert(centered_strings, 1, '')
-        return centered_strings
+        return centered
       end
 
       -- Set header
@@ -152,10 +151,47 @@ return {
 
       -- Set menu
       dashboard.section.buttons.val = {
-        dashboard.button('f', '  > Find file', '<cmd>Pick files<CR>'),
-        dashboard.button('s', '  > Settings', ':Oil --float C:/Users/Lenovo/AppData/Local/nvim<CR>'),
-        dashboard.button('q', '  > Quit NVIM', ':qa<CR>'),
+        dashboard.button('f', ' > Find file', '<cmd>Pick files<CR>'),
+        dashboard.button('s', ' > Settings', '<cmd>Oil --float ' .. vim.fn.fnameescape(vim.fn.stdpath 'config') .. '<CR>'),
+        dashboard.button('q', ' > Quit NVIM', '<cmd>qa<CR>'),
       }
+
+      -- Subtle load time, filled in once startup finishes
+      local load_time = {
+        type = 'text',
+        val = ' ', -- reserves the line
+        opts = { position = 'center', hl = 'Comment' },
+      }
+
+      -- Blank lines needed above the content to center it
+      local function top_padding()
+        local height = #dashboard.section.header.val
+          + 2 -- gap below header
+          + (#dashboard.section.buttons.val * 2 - 1) -- buttons are spaced by 1
+          + #dashboard.section.footer.val
+          + 2 -- gap and load time
+        return math.max(0, math.floor((vim.o.lines - vim.o.cmdheight - height) / 2))
+      end
+
+      dashboard.config.layout = {
+        { type = 'padding', val = top_padding },
+        dashboard.section.header,
+        { type = 'padding', val = 2 },
+        dashboard.section.buttons,
+        dashboard.section.footer,
+        { type = 'padding', val = 1 },
+        load_time,
+      }
+
+      vim.api.nvim_create_autocmd('User', {
+        pattern = 'LazyVimStarted',
+        once = true,
+        callback = function()
+          local ms = require('lazy').stats().startuptime
+          load_time.val = string.format('loaded in %.0f ms', ms)
+          pcall(vim.cmd.AlphaRedraw)
+        end,
+      })
 
       -- Send config to alpha
       alpha.setup(dashboard.opts)
@@ -164,10 +200,6 @@ return {
       vim.cmd [[
           autocmd FileType alpha setlocal nofoldenable
       ]]
-
-      -- Keymap
-      -- Open dashboard
-      vim.api.nvim_set_keymap('n', '<leader>hh', ':Alpha<CR>', { noremap = true, silent = true })
     end,
   },
 }
