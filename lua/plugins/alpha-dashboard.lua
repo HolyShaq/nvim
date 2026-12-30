@@ -187,8 +187,9 @@ return {
         pattern = 'LazyVimStarted',
         once = true,
         callback = function()
-          local ms = require('lazy').stats().startuptime
-          load_time.val = string.format('loaded in %.0f ms', ms)
+          local stats = require('lazy').stats()
+          -- load_time.val = string.format('Loaded %d plugins in %.0f ms', stats.loaded, stats.startuptime)
+          load_time.val = string.format('Loaded in %.0f ms', stats.loaded, stats.startuptime)
           pcall(vim.cmd.AlphaRedraw)
         end,
       })
