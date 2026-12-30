@@ -30,6 +30,7 @@ vim.opt.updatetime = 250 -- Decrease update time
 vim.opt.inccommand = 'split' -- Live preview of substitutions
 vim.opt.wildmenu = true -- Enable wildmenu
 vim.opt.wildmode = 'longest:full,full' -- Wildmenu options
+vim.opt.fillchars:append { eob = ' ' } -- Remove ugly icky ~ on end of buffer
 vim.g.have_nerd_font = true -- Nerd Font
 
 -- Disable comment extending after newline input
@@ -38,4 +39,5 @@ vim.cmd 'autocmd BufEnter * setlocal formatoptions-=cro'
 
 -- Neovide
 vim.g.neovide_fullscreen = true
+vim.o.guifont = 'MesloLGM Nerd Font:h13'
 -- vim.g.neovide_cursor_vfx_mode = 'sonicboom'
