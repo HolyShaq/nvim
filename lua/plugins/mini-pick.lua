@@ -66,4 +66,17 @@ return {
       end,
     },
   },
+
+  -- Transparent window
+  config = function(_, opts)
+    require('mini.pick').setup(opts)
+
+    vim.api.nvim_create_autocmd('User', {
+      pattern = 'MiniPickStart',
+      callback = function()
+        local win = MiniPick.get_picker_state().windows.main
+        vim.wo[win].winblend = 5 -- 0 is opaque, 100 is fully blended
+      end,
+    })
+  end,
 }
