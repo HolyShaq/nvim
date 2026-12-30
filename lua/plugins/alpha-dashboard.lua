@@ -1,6 +1,3 @@
--- Dashboard made with alpha-nvimdash
--- https://github.com/goolord/alpha-nvim
-
 local quotes = {
   -- Outer Wilds
   {
