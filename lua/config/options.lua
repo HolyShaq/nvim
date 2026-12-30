@@ -32,6 +32,10 @@ vim.opt.wildmenu = true -- Enable wildmenu
 vim.opt.wildmode = 'longest:full,full' -- Wildmenu options
 vim.g.have_nerd_font = true -- Nerd Font
 
+-- Disable comment extending after newline input
+vim.cmd 'autocmd BufEnter * set formatoptions-=cro'
+vim.cmd 'autocmd BufEnter * setlocal formatoptions-=cro'
+
 -- Neovide
 vim.g.neovide_fullscreen = true
 -- vim.g.neovide_cursor_vfx_mode = 'sonicboom'
