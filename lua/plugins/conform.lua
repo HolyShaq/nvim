@@ -28,6 +28,7 @@ return {
 
       -- The Better Ones
       python = { 'isort', 'black' },
+      lua = { 'stylua' },
       -- java = { 'google-java-format' },
       -- dart = { 'dart_format' },
       -- rust = { 'rustfmt' },
